@@ -1,0 +1,99 @@
+Development of a RAG-Based QA System for the Constitution of Nepal
+The objective of this task is to design and implement a Retrieval-Augmented Generation (RAG) based Question Answering (QA) system capable of answering user queries by using the Constitution of Nepal as its authoritative knowledge source.
+
+1. Problem Understanding:-
+
+--> The goal is to build a Retrieval-Augmented Generation (RAG) based Question Answering system 
+that answers user questions strictly based on the Constitution of Nepal, minimizing hallucinations
+ and grounding answers in official constitutional text.
+
+ 2. Solution:-
+
+I have designed a RAG pipeline that:
+
+2.1- Loads the Constitution of Nepal (PDF)
+2.2- Cleans and chunks the text
+2.3- Converts chunks into vector embeddings
+2.4- Stores embeddings in a vector database (FAISS)
+2.5- Retrieves the most relevant constitutional sections for a query
+2.6- Generates an answer using an LLM only from retrieved context
+2.7- Display answer using Streamlit
+
+3. System Architecture & Workflow:-
+The system follows a Retrieval-Augmented Generation (RAG) architecture. The workflow consists of the following steps:
+
+3.1. Config:
+    This step defines all configuration settings such as the API key, model name, and document path. It separates sensitive and changeable values from the main logic. This makes the system secure and easy to maintain
+
+3.2. Initialize Gemini:
+    The application connects to Google’s Gemini service using the API key. It loads the selected Gemini language model. This model will later generate answers from retrieved context.
+
+3.3. Load Embedding Model:
+    A SentenceTransformer model is loaded to convert text into vector embeddings. These embeddings represent the semantic meaning of text, not just keywords. They are crucial for finding relevant constitutional sections
+
+3.4. Load & Chunk Constitution Document:
+    The Constitution of Nepal is loaded from a PDF or TXT file and converted into text. The large document is split into smaller chunks for efficient processing. Each chunk becomes a searchable unit.
+
+3.5. Create Embeddings
+    Each text chunk is passed into the embedding model to generate a numerical vector. These vectors capture the meaning of the content. They allow the system to compare and retrieve similar text efficiently.
+
+3.6. Create FAISS Index (Vector Database):
+    All embeddings are stored in a FAISS index, which acts as a vector database. FAISS enables fast similarity search over large sets of vectors. This ensures quick retrieval of relevant document 
+    chunks.
+
+3.7. Retrieve Context:
+    When a user asks a question, the query is converted into an embedding. The FAISS index is searched to find the most relevant chunks. These chunks form the context for the answer.
+
+3.8. RAG Prompt Building:
+    The system builds a prompt using the retrieved context and the user’s question. It instructs the model to answer only based on the Constitution text. This keeps answers grounded and avoids hallucinations.
+
+3.9. Language Model (LLM):
+    The Gemini model receives the prompt and generates a natural language response. Because the prompt includes verified context, the answer is accurate and relevant. The model does not rely on general knowledge alone.
+
+3.10. Final Answer (Using Streamlit)
+    Streamlit displays the user’s question and the AI-generated answer in the web interface. It allows real-time interaction with the system. This completes the RAG pipeline from document to answer.
+
+
+CONFIG
+   ↓
+Initialize Gemini
+   ↓
+Load Embedding Model
+   ↓
+Load & Chunk Constitution Document
+    ↓
+Create Embeddings
+    ↓
+Create FAISS INDEX(Vector Database)
+   ↓
+Retrieve Context
+   ↓
+RAG PROMPT Building
+   ↓
+Language Model (LLM)
+   ↓
+Final Answer (Using Streamlit)
+
+
+
+
+4. Tools, Libraries & Models Used:-
+
+4.1.  UI ---->  Streamlit ----> for Simple & fast web interface.
+4.2.  PDF Reading ---> PyPDF ----> for Extract constitution text
+4.3.  Embeddings ---> SentenceTransformers (all-MiniLM-L6-v2) ----> For Lightweight & accurate
+4.4. Vector DB ---> FAISS -------> Fast similarity search 
+4.5. LLM (model) ---> Google Gemini (model) ---> Context-aware generation
+4.6. Language ------> Python (library)
+
+
+5. Challenges faced and how I addressed them:
+
+5.1. PDF Noise:
+    "Constitution of Nepal" PDF files often contain messy formatting, line breaks, and unwanted characters. I handled this by extracting clean text and using chunking to break it into manageable, meaningful segments.
+
+5.2. Hallucinations
+    Language models (LLM) can sometimes generate answers that are not grounded in the source. I reduced this by using a strict RAG prompt that forces the model to answer only from the retrieved Constitution context.
+
+5.3. Long Documents:
+    The Constitution is a long legal document that cannot be processed at once. We managed this by using FAISS vector retrieval to efficiently search only the most relevant sections instead of the full text.
