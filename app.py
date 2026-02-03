@@ -138,7 +138,7 @@ if query:
 
 
 
-#GOOGLE_API_KEY = "AIzaSyD5aMjz8EgxCLOSjfP3OQW5oI0SANMSDwE"
+
 
 
 
